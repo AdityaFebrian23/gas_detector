@@ -229,8 +229,8 @@ export default function DashboardPage() {
                   key={mode}
                   onClick={() => setSimMode(mode)}
                   className={`px-2.5 py-2 font-mono text-[11px] font-black uppercase border-r-2 last:border-r-0 border-black transition-colors cursor-pointer ${simMode === mode
-                      ? 'bg-black text-[#FACC15]'
-                      : 'bg-white text-black hover:bg-neutral-200'
+                    ? 'bg-black text-[#FACC15]'
+                    : 'bg-white text-black hover:bg-neutral-200'
                     }`}
                   title={`Mode tampilan: ${mode}`}
                 >
@@ -292,10 +292,10 @@ export default function DashboardPage() {
               <div className="w-full h-5 bg-neutral-200 border-3 border-black mt-3 relative overflow-hidden">
                 <div
                   className={`h-full border-r-3 border-black transition-all duration-300 ${currentStatus === 'BAHAYA'
-                      ? 'bg-[#FF4D4D]'
-                      : currentStatus === 'WASPADA'
-                        ? 'bg-[#FACC15]'
-                        : 'bg-[#4ADE80]'
+                    ? 'bg-[#FF4D4D]'
+                    : currentStatus === 'WASPADA'
+                      ? 'bg-[#FACC15]'
+                      : 'bg-[#4ADE80]'
                     }`}
                   style={{ width: `${gaugePercent}%` }}
                 />
@@ -530,15 +530,15 @@ export default function DashboardPage() {
                           {log.filtered_adc}
                         </td>
                         <td className="p-3 border-r-2 border-black">{log.baseline}</td>
-                        <td className="p-3 border-r-2 border-black">
+                        <td className="p-3 border-r-2 border-black whitespace-nowrap">
                           <span
-                            className={`${badgeBg} border-2 border-black px-2 py-0.5 font-black uppercase`}
+                            className={`${badgeBg} inline-block whitespace-nowrap border-2 border-black px-2 py-0.5 font-black uppercase`}
                           >
                             {st}
                           </span>
                         </td>
-                        <td className="p-3">
-                          <span className="bg-neutral-200 border-2 border-black px-2 py-0.5">
+                        <td className="p-3 whitespace-nowrap">
+                          <span className="inline-block whitespace-nowrap bg-neutral-200 border-2 border-black px-2 py-0.5">
                             {log.is_buffered ? 'OFFLINE BUFFER' : 'REAL-TIME'}
                           </span>
                         </td>
