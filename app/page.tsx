@@ -66,11 +66,16 @@ export default function DashboardPage() {
   const latest = activeLogs[0] || null;
 
   // Cek status koneksi perangkat (online jika data masuk < 15 detik lalu atau mode simulasi aktif)
+  const parseServerTime = (ts: string) => {
+    const normalized = ts.endsWith('Z') || ts.includes('+') ? ts : `${ts}Z`;
+    return new Date(normalized).getTime();
+  };
+
   const isOnline =
     simMode !== 'LIVE' ||
     (latest !== null &&
       now > 0 &&
-      now - new Date(latest.created_at).getTime() < 15000);
+      Math.abs(now - parseServerTime(latest.created_at)) < 20000);
 
   // Tentukan status & tema warna blok Neo-Brutalism
   const currentStatus = latest ? latest.status.toUpperCase() : 'MENUNGGU DATA';
